@@ -156,7 +156,10 @@ async function icon(Comp, color, size = 256) {
     s.addText(f[0], { x: 6.75, y, w: 2.75, h: 0.5, fontSize: 28, bold: true, color: C.accent1, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
     s.addText(f[1], { x: 6.75, y: y + 0.5, w: 2.75, h: 0.55, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
   });
-  s.addText("Lower 48 states shown; routes with 2,500+ flights drawn.", { x: 0.5, y: 4.65, w: 6, h: 0.3, fontSize: 10, color: C.accent6, margin: 0, isTextBox: true });
+  s.addText([
+    { text: "Lower 48 states shown; routes with 2,500+ flights drawn. Interactive version: " },
+    { text: "fazi5.github.io/airline-network-analysis", options: { hyperlink: { url: "https://fazi5.github.io/airline-network-analysis/" }, color: C.accent4 } },
+  ], { x: 0.5, y: 4.65, w: 9, h: 0.3, fontSize: 10, color: C.accent6, margin: 0, isTextBox: true });
   s.addNotes("The graph is sparse (density 0.045) and one connected component. Most airports are small spokes; a few hubs carry the network.");
 
   // ---------- 6. PageRank ----------
@@ -305,7 +308,13 @@ async function icon(Comp, color, size = 256) {
     { text: "Next: recover October, add inbound-aircraft delay, test a larger graph", options: { bullet: true, color: C.accent1 } },
   ], { placeholder: "body", fontSize: 15, paraSpaceAfter: 6 });
   s.addImage({ data: await icon(fa.FaPlaneArrival, HEX.accent1), x: 0.6, y: 0.6, w: 0.75, h: 0.75, objectName: "plane arrival icon" });
-  s.addNotes("Close with the four answers and the next steps. Then take questions; the interactive map is in output/airline_network_map.html for a live demo.");
+  s.addText([
+    { text: "Live map and results:  ", options: { color: C.background2 } },
+    { text: "fazi5.github.io/airline-network-analysis", options: { hyperlink: { url: "https://fazi5.github.io/airline-network-analysis/" }, color: C.accent1, bold: true, breakLine: true } },
+    { text: "Code:  ", options: { color: C.background2 } },
+    { text: "github.com/Fazi5/airline-network-analysis", options: { hyperlink: { url: "https://github.com/Fazi5/airline-network-analysis" }, color: C.accent1, bold: true } },
+  ], { x: 2.0, y: 0.6, w: 7.4, h: 0.75, fontSize: 13, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "project links" });
+  s.addNotes("Close with the four answers and the next steps. Then take questions; open the live map at https://fazi5.github.io/airline-network-analysis/ for a demo (offline copy: output/airline_network_map.html).");
 
   await pres.writeFile({ fileName: "Airline_Network_Analysis_Presentation.pptx" });
   await applyTheme("Airline_Network_Analysis_Presentation.pptx", THEME);
