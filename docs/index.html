@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airline Network and Delay Analysis</title>
+<meta name="description" content="US flight network (2015) analysed as a graph with Spark GraphFrames, MLlib and Neo4j GDS.">
+<style>
+  :root { --navy: #0E2240; --amber: #F28C28; --red: #D62828; --teal: #2A9D8F; --ink: #1B2230; --muted: #5F6B7D; --tint: #EEF2F7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; }
+  header { background: var(--navy); color: #fff; padding: 48px 24px 40px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { padding: 0; }
+  h1 { font-family: Cambria, Georgia, serif; font-size: 2.4rem; margin: 0 0 8px; }
+  header p { margin: 4px 0; color: #D7DEE8; }
+  header .who { color: var(--amber); font-weight: 700; margin-top: 16px; }
+  nav a { color: #fff; margin-right: 18px; font-weight: 600; }
+  h2 { font-family: Cambria, Georgia, serif; color: var(--navy); font-size: 1.6rem; margin: 48px 0 12px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 28px; }
+  .stat { background: var(--tint); border-radius: 10px; padding: 18px; }
+  .stat b { display: block; font-family: Cambria, Georgia, serif; font-size: 2rem; color: var(--amber); }
+  .stat.late b { color: var(--red); }
+  .stat span { color: var(--muted); font-size: 0.95rem; }
+  .map { width: 100%; height: 560px; border: 1px solid #D5DCE4; border-radius: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+  figure { margin: 0; }
+  figure img { width: 100%; border-radius: 8px; border: 1px solid #E3E8EE; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  ul.findings li { margin-bottom: 8px; }
+  a { color: #1F6FB2; }
+  footer { margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid #E3E8EE; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Airline Network and Delay Analysis</h1>
+    <p>The 2015 US flight network as a graph, analysed with Apache Spark GraphFrames, Spark MLlib and Neo4j Graph Data Science.</p>
+    <p class="who">Faizan Mahdi (231594) &middot; BSCS-VII-B &middot; Big Data Analytics (CS323), Air University, Islamabad</p>
+    <div style="margin-top:16px"><nav><a href="#map">Interactive map</a><a href="#findings">Findings</a><a href="https://github.com/Fazi5/airline-network-analysis">Code on GitHub</a></nav></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><b>5.8M</b><span>flights in 2015 (US DOT data)</span></div>
+    <div class="stat"><b>322</b><span>airports in the graph</span></div>
+    <div class="stat"><b>4,693</b><span>routes between them</span></div>
+    <div class="stat late"><b>72.8%</b><span>of late-arriving aircraft leave late again</span></div>
+  </div>
+
+  <h2 id="map">Interactive map</h2>
+  <p>Airports are sized by PageRank and coloured by Louvain community. Lines are routes with 2,500 or more flights, shaded by average arrival delay. Hover over an airport or route for details, and use the layer control to hide routes. <a href="map.html">Open the map full screen</a>.</p>
+  <iframe class="map" src="map.html" title="Interactive map of US airports and routes, 2015" loading="lazy"></iframe>
+
+  <h2 id="findings">Findings</h2>
+  <ul class="findings">
+    <li><b>Most central airports:</b> Atlanta (PageRank 12.14), Chicago O'Hare (11.46) and Dallas/Fort Worth (11.29). Every airport is at most 3 flights from ATL, ORD, DFW or DEN.</li>
+    <li><b>Four regional communities</b> (weighted Louvain, modularity 0.278): West, East and Southeast, Midwest and South-Central. Label propagation finds only one, because the hub network is so densely linked.</li>
+    <li><b>Delays travel with aircraft:</b> after a late arrival the next departure is late 72.8% of the time, against 10.4% after an on-time arrival; 71.3% of inbound delay minutes are passed on. Big hubs absorb more delay than point-to-point airports.</li>
+    <li><b>Prediction:</b> a random forest predicts 15+ minute arrival delays with AUC 0.660; graph features add 0.005 to 0.008 AUC to tree models.</li>
+    <li><b>Spark vs Neo4j:</b> identical PageRank rankings, shortest paths, triangle counts and communities; Neo4j GDS runs each algorithm 5.7 to 22.7 times faster on this small graph.</li>
+  </ul>
+
+  <div class="grid2">
+    <figure><img src="figures/rotation_spread.png" alt="Bar chart: next departure late 10.4% after an on-time arrival, 72.8% after a late arrival"><figcaption>Same aircraft, next departure 15+ minutes late.</figcaption></figure>
+    <figure><img src="figures/model_auc.png" alt="Bar chart of AUC for three models with and without graph features"><figcaption>AUC on September, November and December 2015.</figcaption></figure>
+    <figure><img src="figures/spark_vs_neo4j.png" alt="Bar chart of run times, Spark GraphFrames vs Neo4j GDS, log scale"><figcaption>Median seconds per algorithm, all 322 airports.</figcaption></figure>
+    <figure><img src="figures/network_map.png" alt="Static map of US airports coloured by community"><figcaption>Static version of the network map.</figcaption></figure>
+  </div>
+</main>
+
+<footer class="wrap">
+  Data: 2015 Flight Delays and Cancellations, US Department of Transportation, via <a href="https://www.kaggle.com/datasets/usdot/flight-delays">Kaggle</a>. October 2015 is excluded (numeric airport codes).
+  Code, results and presentation: <a href="https://github.com/Fazi5/airline-network-analysis">github.com/Fazi5/airline-network-analysis</a>.
+</footer>
+</body>
+</html>
