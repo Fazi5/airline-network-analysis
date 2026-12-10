@@ -1,0 +1,7 @@
+,seconds
+pagerank,4.09
+shortest_paths,1.71
+label_propagation,1.46
+connected_components,35.04
+strongly_connected,1.21
+triangle_count,1.89

@@ -1,0 +1,52 @@
+{
+ "model": "rf",
+ "features": "base",
+ "auc": 0.6548,
+ "precision": 0.2568,
+ "recall": 0.4772,
+ "f1": 0.3339,
+ "train_seconds": 29.6,
+ "test_rows": 348424,
+ "top_features": [
+  [
+   "DEP_HOUR",
+   0.4463
+  ],
+  [
+   "origin_prev_day_delay",
+   0.2185
+  ],
+  [
+   "dest_prev_day_delay",
+   0.136
+  ],
+  [
+   "AIRLINE_v_DL",
+   0.0508
+  ],
+  [
+   "MONTH",
+   0.0359
+  ],
+  [
+   "AIRLINE_v_NK",
+   0.0218
+  ],
+  [
+   "AIRLINE_v_WN",
+   0.0203
+  ],
+  [
+   "DAY_OF_WEEK",
+   0.0162
+  ],
+  [
+   "DISTANCE",
+   0.0135
+  ],
+  [
+   "AIRLINE_v_AS",
+   0.0125
+  ]
+ ]
+}

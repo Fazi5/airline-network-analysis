@@ -1,0 +1,22 @@
+engine,airports,routes,algorithm,seconds
+Neo4j GDS,50,1838,load,1.307
+Neo4j GDS,50,1838,pagerank,0.101
+Neo4j GDS,50,1838,shortest_paths,0.082
+Neo4j GDS,50,1838,label_propagation,0.056
+Neo4j GDS,50,1838,louvain,0.729
+Neo4j GDS,50,1838,triangle_count,0.031
+Neo4j GDS,50,1838,connected_components,0.033
+Neo4j GDS,150,3876,load,0.513
+Neo4j GDS,150,3876,pagerank,0.072
+Neo4j GDS,150,3876,shortest_paths,0.103
+Neo4j GDS,150,3876,label_propagation,0.036
+Neo4j GDS,150,3876,louvain,0.841
+Neo4j GDS,150,3876,triangle_count,0.032
+Neo4j GDS,150,3876,connected_components,0.031
+Neo4j GDS,322,4693,load,0.97
+Neo4j GDS,322,4693,pagerank,0.157
+Neo4j GDS,322,4693,shortest_paths,0.247
+Neo4j GDS,322,4693,label_propagation,0.169
+Neo4j GDS,322,4693,louvain,0.849
+Neo4j GDS,322,4693,triangle_count,0.07
+Neo4j GDS,322,4693,connected_components,0.082

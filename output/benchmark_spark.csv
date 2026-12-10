@@ -1,0 +1,19 @@
+engine,airports,routes,algorithm,seconds
+Spark GraphFrames,50,1838,connected_components,0.49
+Spark GraphFrames,50,1838,label_propagation,1.08
+Spark GraphFrames,50,1838,load,5.25
+Spark GraphFrames,50,1838,pagerank,1.81
+Spark GraphFrames,50,1838,shortest_paths,1.36
+Spark GraphFrames,50,1838,triangle_count,1.77
+Spark GraphFrames,150,3876,connected_components,0.59
+Spark GraphFrames,150,3876,label_propagation,1.1
+Spark GraphFrames,150,3876,load,5.22
+Spark GraphFrames,150,3876,pagerank,1.76
+Spark GraphFrames,150,3876,shortest_paths,1.44
+Spark GraphFrames,150,3876,triangle_count,1.73
+Spark GraphFrames,322,4693,connected_components,0.61
+Spark GraphFrames,322,4693,label_propagation,1.16
+Spark GraphFrames,322,4693,load,3.92
+Spark GraphFrames,322,4693,pagerank,1.82
+Spark GraphFrames,322,4693,shortest_paths,1.4
+Spark GraphFrames,322,4693,triangle_count,1.59

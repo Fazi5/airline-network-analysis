@@ -1,0 +1,15 @@
+# Raw data and large downloads (see README: Getting the data)
+data/
+*.zip
+*.exe
+graphframes-*.jar
+
+# Python and Spark scratch
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Error dumps from Neo4j runs (deprecation notices and tracebacks)
+neo4j/run_neo4j_errors.txt

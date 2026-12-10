@@ -1,0 +1,24 @@
+GDS version: 2026.11.0
+imported 322 airports and 4693 routes in 4.8s
+50 airports  pagerank               0.101s
+50 airports  shortest_paths         0.082s
+50 airports  label_propagation      0.056s
+50 airports  louvain                0.729s
+50 airports  triangle_count         0.031s
+50 airports  connected_components   0.033s
+150 airports  pagerank               0.072s
+150 airports  shortest_paths         0.103s
+150 airports  label_propagation      0.036s
+150 airports  louvain                0.841s
+150 airports  triangle_count         0.032s
+150 airports  connected_components   0.031s
+322 airports  pagerank               0.157s
+322 airports  shortest_paths         0.247s
+322 airports  label_propagation      0.169s
+322 airports  louvain                0.849s
+322 airports  triangle_count         0.070s
+322 airports  connected_components   0.082s
+Louvain (full graph): {'modularity': 0.27764213381265945, 'communityCount': 4}
+
+import time (s): 4.79
+wrote benchmark_neo4j.csv and neo4j_results.csv
