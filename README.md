@@ -27,7 +27,7 @@ Everything in `output/` was produced by the scripts in `src/`, so the results ca
 
 - **Interactive map:** open the [live site](https://fazi5.github.io/airline-network-analysis/), or open `output/airline_network_map.html` in a browser.
 - **Presentation:** `Airline_Network_Analysis_Presentation.pptx` (13 slides with speaker notes).
-- **Numbers:** the CSV files in `output/`, and the printed results of every stage in `output/logs/`.
+- **Numbers:** the CSV files in `output/` and `output/spark_vs_neo4j_summary.txt`.
 - **Charts:** `output/figures/`.
 
 ## 2. Requirements
@@ -88,7 +88,8 @@ Run every stage in order with one command:
 bash src/run_all.sh
 ```
 
-It takes about 15 minutes on a 4-core machine. Each stage prints its results and saves them to `output/logs/<stage>.txt`.
+It takes about 15 minutes on a 4-core machine. Each stage prints its results and saves them to `output/logs/<stage>.txt`
+(the logs are created on your machine and are not part of the repository).
 The script stops at the first stage that fails.
 
 To run one stage on its own, run it from `src/`, for example:
@@ -135,7 +136,7 @@ To produce them yourself:
 
 The script loads `airports.csv` and `routes.csv` into Neo4j, runs PageRank, shortest paths, label propagation,
 Louvain, triangle count and connected components three times each on graphs of 50, 150 and 322 airports, and writes
-`benchmark_neo4j.csv`, `neo4j_results.csv` and `run_neo4j_log.txt`. **It deletes everything else in that database first**,
+`benchmark_neo4j.csv` and `neo4j_results.csv`, and a log, `run_neo4j_log.txt`. **It deletes everything else in that database first**,
 so use a database made for this project.
 
 **3. Compare with Spark**
@@ -178,7 +179,7 @@ cd src && python3 11_compare.py
 | `output/spark_vs_neo4j_summary.txt` | Whether Spark and Neo4j give the same answers |
 | `output/airline_network_map.html` | Interactive map (open in a browser) |
 | `output/figures/` | Charts (PNG) |
-| `output/logs/` | Printed results of every stage |
+| `output/logs/` (created when you run) | Printed results of every stage |
 | `neo4j/` | Graph exported for Neo4j, the Neo4j script, and its results |
 | `docs/` | The GitHub Pages site (`index.html` and `map.html`) |
 

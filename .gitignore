@@ -12,5 +12,10 @@ spark-warehouse/
 metastore_db/
 derby.log
 
+# Run logs: run_all.sh writes them to output/logs/ on every run
+output/logs/
+output/log_*.txt
+neo4j/run_neo4j_log.txt
+
 # Error dumps from Neo4j runs (deprecation notices and tracebacks)
 neo4j/run_neo4j_errors.txt

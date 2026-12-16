@@ -1,6 +1,0 @@
-rows in flights.csv: 5,819,079
-rows with numeric airport IDs: 486,165 in months [10]
-rows kept: 5,332,914
-completed (not cancelled/diverted): 5,231,130
-arrived 15+ min late: 1,003,360 (19.2%)
-time: 21s

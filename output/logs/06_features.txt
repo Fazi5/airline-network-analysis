@@ -1,2 +1,0 @@
-train rows: 959,480 delayed share: 0.2024
-test rows: 348,424 delayed share: 0.1632
