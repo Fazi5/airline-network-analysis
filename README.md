@@ -26,7 +26,7 @@ Big Data Analytics (CS323) semester project, BSCS-VII-B, Air University, Islamab
 Everything in `output/` was produced by the scripts in `src/`, so the results can be checked without re-running them.
 
 - **Interactive map:** open the [live site](https://fazi5.github.io/airline-network-analysis/), or open `output/airline_network_map.html` in a browser.
-- **Presentation:** `Airline_Network_Analysis_Presentation.pptx` (13 slides with speaker notes).
+- **Presentation:** `Airline_Network_Analysis_Presentation.pptx` (7 slides with speaker notes).
 - **Numbers:** the CSV files in `output/` and `output/spark_vs_neo4j_summary.txt`.
 - **Charts:** `output/figures/`.
 
