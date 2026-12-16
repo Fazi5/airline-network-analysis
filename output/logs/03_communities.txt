@@ -1,0 +1,6 @@
+backbone: 576 routes; LPA communities: 41 (sizes [53, 43, 42, 28, 23, 19, 19, 11]), modularity -0.015, 8.0s
+Louvain communities: 4 (sizes [101, 94, 73, 54]), modularity 0.278
+  Louvain 0: 101 airports, top: DEN, SLC, SFO, LAX, PHX, SEA; states: CA, AK, MT, CO, WY
+  Louvain 1: 94 airports, top: ATL, EWR, MCO, LGA, JFK, CLT; states: FL, NY, NC, GA, VA
+  Louvain 2: 73 airports, top: ORD, MSP, DTW, CVG, MKE, OMA; states: MI, MN, WI, IL, ND
+  Louvain 3: 54 airports, top: DFW, IAH, DAL, HOU, STL, AUS; states: TX, MO, LA, MS, OK

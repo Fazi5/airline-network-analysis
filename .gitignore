@@ -1,5 +1,6 @@
-# Raw data and large downloads (see README: Getting the data)
-data/
+# Raw data and large downloads (see README: Setup)
+data/*
+!data/README.md
 *.zip
 *.exe
 graphframes-*.jar

@@ -1,0 +1,7 @@
+           engine  airports  routes            algorithm  seconds
+Spark GraphFrames       322    4693                 load     3.92
+Spark GraphFrames       322    4693             pagerank     1.82
+Spark GraphFrames       322    4693       shortest_paths     1.40
+Spark GraphFrames       322    4693    label_propagation     1.16
+Spark GraphFrames       322    4693       triangle_count     1.59
+Spark GraphFrames       322    4693 connected_components     0.61

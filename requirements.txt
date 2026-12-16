@@ -1,0 +1,10 @@
+# Spark side (src/). Also needs Java 11 or 17 and the GraphFrames jar (see README).
+pyspark==3.5.3
+pyarrow>=14
+pandas>=2.0
+networkx>=3.0
+scipy>=1.10
+matplotlib>=3.7
+folium>=0.15
+# Neo4j side (neo4j/run_neo4j.py)
+neo4j>=5.14
